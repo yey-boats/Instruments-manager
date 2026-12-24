@@ -2134,7 +2134,7 @@ function renderUiShell (title, body, dashboard, page = '') {
       ? `<p class="panel" role="status"><b>${escapeHtml(dashboard.auth.reclaimNeeded)} display(s) need re-claiming.</b> <a href="${PLUGIN_BASE}/ui/settings#reclaim">Confirm their addresses</a> before the manager sends them credentials.</p>`
       : ''}
     ${dashboard.managerApiToken && dashboard.managerApiToken.revealPending && page === 'settings'
-      ? '<p class="panel" role="status"><b>New manager API token.</b> This install generated its own manager API token, below. <a href="#manager-token">View and save it</a>; it is shown only until you confirm.</p>'
+      ? '<p class="panel" role="status"><b>New manager API token.</b> This install generated its own manager API token. <a href="#manager-token">See the Manager API token section</a> to save it.</p>'
       : ''}
     ${body}
   </main>
