@@ -40,9 +40,14 @@ module.exports = (async () => {
       res.end(JSON.stringify({
         entries: [
           { seq: 8, line: 'hello' },
-          { seq: 9, line: '[mgr] applied webAuth.username/password: username=yeyboats password_len=43' }
+          { seq: 9, line: '[mgr] applied webAuth.username/password: username=yeyboats password_len=43' },
+          { seq: 10, line: '[mgr] applied webAuth.username=skipper jones' },
+          { seq: 11, line: '[mgr] applied webAuth.password (len=43)' },
+          { seq: 12, line: '[web] login on, user skipper jones, password set, managed' },
+          { seq: 13, line: '[web] sign in at http://10.0.0.5/editor as skipper jones' },
+          { seq: 14, line: '[wifi] saved ssid=\'boat\' (pass len 12)' }
         ],
-        lastSeq: 9
+        lastSeq: 14
       }))
       return
     }
@@ -63,9 +68,14 @@ module.exports = (async () => {
     // #98: the device's own web-auth username and password length can show
     // up in its log lines; the manager redacts those fields before Live
     // logs reaches the UI, keeping the rest of the line intact.
-    assert.ok(!logs.entries[1].line.includes('yeyboats'), 'webAuth username redacted from live logs')
-    assert.ok(!logs.entries[1].line.includes('password_len=43'), 'webAuth password length redacted from live logs')
-    assert.ok(logs.entries[1].line.startsWith('[mgr] applied webAuth.username/password:'), 'rest of the log line kept intact')
+    assert.deepStrictEqual(logs.entries.slice(1).map((e) => e.line), [
+      '[mgr] applied webAuth.username/password: username=[redacted]',
+      '[mgr] applied webAuth.username=[redacted]',
+      '[mgr] applied webAuth.password (len=[redacted])',
+      '[web] login on, user [redacted], password set, managed',
+      '[web] sign in at http://10.0.0.5/editor as [redacted]',
+      '[wifi] saved ssid=\'boat\' (pass len 12)'
+    ])
   })
 
   await withServer((req, res) => {

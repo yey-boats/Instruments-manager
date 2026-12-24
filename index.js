@@ -4397,7 +4397,7 @@ function renderManagerTokenSection (manager, req) {
                      if (!x.ok || !x.b.token) {
                        msg.textContent = x.status === 401 || x.status === 403
                          ? 'Operator sign-in needed (SignalK admin, or sign in with the manager API token).'
-                         : ((x.b && x.b.error && x.b.error.message) || ('failed: ' + x.status))
+                         : ((x.b && x.b.error && x.b.error.message) || (x.ok ? 'No token is waiting; reload the page.' : 'failed: ' + x.status))
                        return
                      }
                      input.value = x.b.token
